@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>AI Surveillance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="surveillance-container">
+        <!-- Потік з камери та оброблений оверлей -->
+        <video id="webcam" autoplay playsinline muted></video>
+        <img id="processed-stream" alt="AI Stream" />
+        <canvas id="capture-canvas" style="display:none;"></canvas>
+
+        <!-- Інтерфейс системного моніторингу -->
+        <div class="overlay-ui">
+            <div class="header-bar">
+                <div class="rec-status">
+                    <span class="rec-dot"></span> LIVE // AI CAM-01
+                </div>
+                <div class="system-title">TARGET DETECTION SYSTEM</div>
+            </div>
+
+            <div class="grid-overlay"></div>
+
+            <div class="bottom-panel">
+                <div class="stat-card">
+                    <span class="stat-label">FPS</span>
+                    <span id="fps-val" class="stat-value">0</span>
+                </div>
+                <div class="stat-card primary">
+                    <span class="stat-label">TARGETS DETECTED</span>
+                    <span id="count-val" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">UPTIME</span>
+                    <span id="uptime-val" class="stat-value">00:00:00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
